@@ -6,12 +6,12 @@
 
 Detect label distribution drift notes before retraining or eval comparisons. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
 
-## Input Contract 20
+## Input Contract
 
 Accepts label distribution notes. The reader supports plain text, JSON, JSONL, and CSV so the
 tool can fit into scripts, CI jobs, and review exports.
 
-## CLI Walkthrough 20
+## CLI Walkthrough
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -20,7 +20,7 @@ label-drift-scout examples/sample.txt --json --fail-on medium
 python -m label_drift_scout --help
 ```
 
-## Rule Surface 20
+## Rule Surface
 
 | Rule | Severity | Meaning |
 |---|---:|---|
@@ -28,7 +28,7 @@ python -m label_drift_scout --help
 | `large-current` | medium | large current class share |
 | `baseline-missing` | low | baseline missing |
 
-## Validation Notes 20
+## Validation Notes
 
 ```bash
 ruff check .
