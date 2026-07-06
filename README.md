@@ -1,40 +1,33 @@
 # Label Drift Scout
 
-Detect label distribution drift notes before retraining or eval comparisons. The idea is simple: give Label Drift Scout the local file or fixture, get a readable result, and decide what needs attention before the next handoff.
+![Label Drift Scout cover](assets/readme-cover.svg)
 
-<img src="assets/readme-cover.svg" alt="Label Drift Scout cover" width="100%" />
+Label Drift Scout is meant for quick pull-request checks around annotation quality. It favors explicit rules over a bulky dashboard.
 
-## Review checklist
+## Signals
 
-- [ ] high label drift reported (`high-drift`, high)
-- [ ] large current class share (`large-current`, medium)
-- [ ] baseline missing (`baseline-missing`, low)
+| Signal | Level | What it flags | Fix direction |
+| --- | --- | --- | --- |
+| `high-drift` | high | high label drift reported | investigate data or labeling change |
+| `large-current` | medium | large current class share | compare with baseline |
+| `baseline-missing` | low | baseline missing | add baseline distribution |
 
-## Command path
+## Tiny fixture
+
+```text
+risky: label fraud baseline 2% current 20% drift high
+clean: label fraud baseline 2% current 2.4% drift low
+```
+
+## Fresh clone path
 
 ```bash
 git clone https://github.com/mertefekurt/label-drift-scout.git
 cd label-drift-scout
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 label-drift-scout examples/sample.txt
-label-drift-scout examples/sample.txt --json
 ```
 
-## Fixture worth keeping
+## Signal route
 
-```text
-label fraud baseline 2% current 20% drift high
-```
-
-## Files I look at first
-
-```text
-.github/        CI workflow
-examples/       sample inputs
-src/            package source
-tests/          test coverage
-.gitignore      project file
-pyproject.toml  package metadata
-```
+![Workflow diagram](assets/readme-diagram.svg)
